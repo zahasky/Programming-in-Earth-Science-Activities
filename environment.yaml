@@ -1,0 +1,71 @@
+name: geosci353
+# ============================================================
+# Miniforge-optimized environment for GEOSCI/ATM OCN 353
+# Programming for Earth Scientists
+# ============================================================
+# INSTALL (recommended):
+#   mamba env create -f environment_miniforge.yaml
+#
+# ACTIVATE:
+#   conda activate geosci353
+#
+# UPDATE (if yaml changes mid-semester):
+#   mamba env update -f environment_miniforge.yaml --prune
+# ============================================================
+# Miniforge ships with conda-forge as the sole default channel,
+# so nodefaults is redundant here but kept for explicitness and
+# safety in case a student has modified their .condarc.
+# ============================================================
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  # --- Core Python ---
+  - python=3.11
+
+  # --- Scientific computing stack ---
+  # Pinned to major.minor only: lets conda-forge resolve
+  # compatible patch versions while keeping the solver fast
+  # and the environment reproducible at a meaningful level.
+  - numpy=2.1
+  - scipy=1.14
+  - pandas=2.2
+
+  # --- Geospatial stack ---
+  # All built against the same GDAL/GEOS/PROJ in conda-forge's
+  # pinning matrix. Order here does not matter; conda resolves
+  # the full graph, but listing them together is a clear signal
+  # of their mutual dependency.
+  - geopandas=1.0
+  - rasterio=1.3
+  - rasterstats=0.20
+  - pyproj=3.6
+  - shapely=2.0
+
+  # --- Visualization ---
+  - matplotlib=3.9
+  - cmcrameri=1.8       # perceptually uniform scientific colormaps
+  - ipympl=0.9          # interactive matplotlib in jupyterlab (%matplotlib widget)
+
+  # --- Machine learning (Module 4) ---
+  - scikit-learn=1.5
+
+  # --- Data I/O ---
+  - openpyxl=3.1        # Excel read/write
+  - earthpy=0.9         # earth science data helper utilities
+
+  # --- Jupyter environment ---
+  - jupyterlab=4.2
+  - ipywidgets=8.1
+  - ipykernel=6.29
+
+  # --- pip-only packages ---
+  # dataretrieval has no conda-forge feedstock; pip is the
+  # correct channel. Installing via pip inside a conda env is
+  # safe as long as all binary dependencies (numpy, pandas)
+  # are already satisfied by conda above.
+  - pip
+  - pip:
+      - dataretrieval>=1.0.5
