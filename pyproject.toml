@@ -1,0 +1,21 @@
+# Makes the course helper functions installable, so any notebook in the repo can use:
+#     from helpers import check
+#
+# Install once, from the repository root, with your course environment active:
+#     pip install -e .
+#
+# The -e (editable) flag makes Python read the files directly from this repo, so updates
+# you get with "git pull" take effect after you restart your notebook's kernel.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geosci353"
+version = "0.1.0"
+description = "Helper functions for GEOSCI/ATM OCN 353: Programming for Earth Scientists"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["helpers"]
