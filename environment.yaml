@@ -1,21 +1,23 @@
-name: geosci353
+name: geosci353_test
 # ============================================================
 # Miniforge-optimized environment for GEOSCI/ATM OCN 353
 # Programming for Earth Scientists
 # ============================================================
 # INSTALL (recommended):
-#   mamba env create -f environment_miniforge.yaml
+#   mamba env create -f environment.yaml
+#   (Anaconda users without mamba: conda env create -f environment.yaml)
 #
 # ACTIVATE:
 #   conda activate geosci353
 #
 # UPDATE (if yaml changes mid-semester):
-#   mamba env update -f environment_miniforge.yaml --prune
+#   mamba env update -f environment.yaml --prune
 # ============================================================
-# Miniforge ships with conda-forge as the sole default channel,
-# so nodefaults is redundant here but kept for explicitness and
-# safety in case a student has modified their .condarc.
-# ============================================================
+# 'nodefaults' stops conda from adding Anaconda's 'defaults'
+# channel back in. It does nothing on Miniforge, but on an
+# Anaconda install it prevents mixing two incompatible
+# GDAL/GEOS/PROJ build matrices. This one file therefore
+# works for both Miniforge and Anaconda users.
 
 channels:
   - conda-forge
@@ -55,6 +57,8 @@ dependencies:
   # --- Data I/O ---
   - openpyxl=3.1        # Excel read/write
   - earthpy=0.9         # earth science data helper utilities
+  - setuptools<81         # earthpy 0.9 imports pkg_resources, removed in setuptools 81
+  - dataretrieval>=1.0.5  # USGS water data retrieval
 
   # --- Jupyter environment ---
   - jupyterlab=4.2
@@ -68,4 +72,4 @@ dependencies:
   # are already satisfied by conda above.
   - pip
   - pip:
-      - dataretrieval>=1.0.5
+      - -e .    # registers the course 'helpers' folder; must run from the repo folder

@@ -12,8 +12,9 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "geosci353"
+name = "geosci353-helpers"
 version = "0.1.0"
+dependencies = []          # keep empty: conda installs everything else
 description = "Helper functions for GEOSCI/ATM OCN 353: Programming for Earth Scientists"
 requires-python = ">=3.10"
 

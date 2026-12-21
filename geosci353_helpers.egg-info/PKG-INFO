@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: geosci353-helpers
+Version: 0.1.0
+Summary: Helper functions for GEOSCI/ATM OCN 353: Programming for Earth Scientists
+Requires-Python: >=3.10

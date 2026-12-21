@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+geosci353_helpers.egg-info/PKG-INFO
+geosci353_helpers.egg-info/SOURCES.txt
+geosci353_helpers.egg-info/dependency_links.txt
+geosci353_helpers.egg-info/top_level.txt
+helpers/__init__.py
+helpers/checks.py
+helpers/python_environment_check.py
